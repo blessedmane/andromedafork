@@ -852,30 +852,6 @@
     <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CVisual.hpp">
       <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
     </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\IEspComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspHelpers.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspBoxComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspBoneComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspHeroIconComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspNameComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspMinimapComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspSpectatorListComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
-    </ClInclude>
     <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Settings\Settings.hpp">
       <Filter>Andromeda-DeadLock\AndromedaClient\Settings</Filter>
     </ClInclude>
@@ -906,21 +882,29 @@
     <ClInclude Include="Andromeda-DeadLock\DeadLock\Hook\Hook_GetMatricesForView.hpp">
       <Filter>Andromeda-DeadLock\DeadLock\Hook</Filter>
     </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\DeadLock\Hook\Hook_DrawModel.hpp">
-      <Filter>Andromeda-DeadLock\DeadLock\Hook</Filter>
-    </ClInclude>
     <ClInclude Include="Andromeda-DeadLock\DeadLock\SDK\Types\KeyValues3.hpp">
       <Filter>Andromeda-DeadLock\DeadLock\SDK\Types</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\DeadLock\SDK\Interface\CMaterialSystem2.hpp">
-      <Filter>Andromeda-DeadLock\DeadLock\SDK\Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CEspChamsComponent.hpp">
-      <Filter>Andromeda-DeadLock\AndromedaClient\Features\CVisual</Filter>
     </ClInclude>
     <ClInclude Include="Andromeda-DeadLock\DeadLock\Protobuf\source2_steam_stats.pb.h">
       <Filter>Andromeda-DeadLock\DeadLock\Protobuf</Filter>
     </ClInclude>
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CAimbot\CAimbot.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CAimbot\intercept.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CAimbot\trajectory.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CMisc.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\IMiscComponent.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CAutoParryComponent.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CAutoReloadComponent.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\FeatureRegistry.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\FeatureRegistryInit.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Features\IFeature.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\GUI\CMenuWidgets.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Render\CPanoramaImageCache.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\AndromedaClient\Helpers\CTraceHelper.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\DeadLock\SDK\Interface\CPanoramaInterface.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\DeadLock\SDK\Types\CHeroID.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\GameClient\CL_AbilityCache.hpp" />
+    <ClInclude Include="Andromeda-DeadLock\GameClient\CL_PrimaryWeapon.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Andromeda-DeadLock\Common\Include\MinHook\hde\hde32.c">
@@ -1277,5 +1261,34 @@
     <ClCompile Include="Andromeda-DeadLock\DeadLock\Protobuf\source2_steam_stats.pb.cc">
       <Filter>Andromeda-DeadLock\DeadLock\Protobuf</Filter>
     </ClCompile>
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CAimbot\CAimbot.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CAimbot\CAimbotSettings.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CAimbot\CAimbotMenu.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Shiv\CShivComponent.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Shiv\CShivMenu.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Shiv\CShivSettings.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CMisc.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CMiscSettings.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CMiscMenu.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\CHeroes.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\CHeroesHelpers.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\CHeroesSettings.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\CHeroesMenu.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\DeadLock\SDK\Types\C_CitadelGameRules.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Hornet\CHornetComponent.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Hornet\CHornetMenu.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Hornet\CHornetSettings.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Haze\CHazeComponent.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Haze\CHazeMenu.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CHeroes\Heroes\Haze\CHazeSettings.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CAutoParryComponent.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CMisc\CAutoReloadComponent.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CVisualSettings.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Features\CVisual\CVisualMenu.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\GUI\CMenuWidgets.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Render\CPanoramaImageCache.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\AndromedaClient\Helpers\CTraceHelper.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\GameClient\CL_AbilityCache.cpp" />
+    <ClCompile Include="Andromeda-DeadLock\GameClient\CL_PrimaryWeapon.cpp" />
   </ItemGroup>
 </Project>

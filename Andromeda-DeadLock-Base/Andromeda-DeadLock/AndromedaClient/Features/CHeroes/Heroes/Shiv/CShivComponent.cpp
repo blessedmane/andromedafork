@@ -13,7 +13,9 @@
 
 static constexpr float k_flOnTargetThreshold = 0.8f;
 static constexpr float k_flPostFireSec = 0.2f;
-static constexpr int k_nKnivesBoneMask = kBoneMaskAll & ~kBoneMaskHead;
+
+// ИЗМЕНЕНО: Теперь ищет любую видимую кость, а не только тело
+static constexpr int k_nKnivesBoneMask = kBoneMaskAll;
 static constexpr float k_flHalfBaseFov = 90.f * (std::numbers::pi_v<float> / 360.f);
 
 void CShivComponent::ResetLock()
@@ -74,9 +76,24 @@ void CShivComponent::OnCreateMove(CCitadelInput* pInput, CUserCmd* /*pUserCmd*/)
 	const float flGravity = pVData ? pVData->m_WeaponInfo().m_flBulletGravityScale() * 800.f : 0.f;
 	const float flInherit = pVData ? pVData->m_WeaponInfo().m_flBulletInheritShooterVelocityScale() : 0.f;
 
+	QAngle qRawTarget = Math::CalcAngle(ctx.vCamPos, m_vAimPoint);
+	QAngle qErrTest = qRawTarget - ctx.qView;
+	Math::NormalizeAngles(qErrTest);
+	float errInitial = sqrtf(qErrTest.m_x * qErrTest.m_x + qErrTest.m_y * qErrTest.m_y);
+
+	float smX = KnivesSmoothX;
+	float smY = KnivesSmoothY;
+
+	// ИЗМЕНЕНО: Магнитная дотяжка перед броском
+	if (errInitial <= 4.0f)
+	{
+		smX = 0.f;
+		smY = 0.f;
+	}
+
 	Vector3 vPredicted = m_vAimPoint;
-	const QAngle qFinal = ComputeHeroAim(m_aimState, ctx, m_vAimPoint, m_pLockedPawn, KnivesSmoothX, KnivesSmoothY, flSpeed, flGravity,
-	                                     &vPredicted, flInherit);
+	const QAngle qFinal = ComputeHeroAim(m_aimState, ctx, m_vAimPoint, m_pLockedPawn, smX, smY, flSpeed, flGravity, &vPredicted, flInherit);
+
 	const QAngle qTarget = Math::CalcAngle(ctx.vCamPos, vPredicted);
 
 	*pInputAngles = qFinal;
@@ -85,6 +102,7 @@ void CShivComponent::OnCreateMove(CCitadelInput* pInput, CUserCmd* /*pUserCmd*/)
 	QAngle qErr = qTarget - qFinal;
 	Math::NormalizeAngles(qErr);
 	const float errMag = sqrtf(qErr.m_x * qErr.m_x + qErr.m_y * qErr.m_y);
+
 	m_pending.bFireKnive = errMag <= k_flOnTargetThreshold;
 }
 

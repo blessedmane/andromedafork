@@ -61,28 +61,21 @@ bool GetHeroesContext(CCitadelInput* pInput, HeroesContext& outCtx)
 	return true;
 }
 
-static HeroTraceTarget CheckPawnVisibility(
-	C_CitadelPlayerPawn* pPawn,
-	const HeroesContext& ctx,
-	uintptr_t localPawnAddr,
-	float fovRadius,
-	int boneMask = kBoneMaskAll,
-	float* fClosestOut = nullptr)
+static HeroTraceTarget CheckPawnVisibility(C_CitadelPlayerPawn* pPawn, const HeroesContext& ctx, uintptr_t localPawnAddr, float fovRadius,
+                                           int boneMask = kBoneMaskAll, float* fClosestOut = nullptr)
 {
 	HeroTraceTarget result;
 
 	auto* pNode = pPawn->m_pGameSceneNode();
-	if (!pNode)
-		return result;
-
-	if (!pPawn->m_CBodyComponent() || !pPawn->m_pRenderComponent())
+	if (!pNode || !pPawn->m_CBodyComponent() || !pPawn->m_pRenderComponent())
 		return result;
 
 	if (!pNode->GetSkeletonInstance()->m_modelState().m_hModel().is_valid())
 		return result;
 
-	float fClosest = FLT_MAX;
-	Vector3 vFirstBone = {};
+	// Изначально ограничиваем поиск радиусом FOV
+	float fClosest = fovRadius;
+	Vector3 vBestBone = {};
 	bool bAnyVisible = false;
 
 	for (const auto& bone : k_AimBones)
@@ -100,11 +93,6 @@ static HeroTraceTarget CheckPawnVisibility(
 			if (!pNode->GetBonePosition(static_cast<int>(bid), bonePos))
 				continue;
 
-			const TraceVec3 trFrom{ctx.vCamPos.m_x, ctx.vCamPos.m_y, ctx.vCamPos.m_z};
-			const TraceVec3 trTo{bonePos.m_x, bonePos.m_y, bonePos.m_z};
-			if (!Trace_IsVisibleEx(&trFrom, &trTo, localPawnAddr))
-				continue;
-
 			ImVec2 screen;
 			if (!Math::WorldToScreen(bonePos, screen))
 				continue;
@@ -113,17 +101,20 @@ static HeroTraceTarget CheckPawnVisibility(
 			const float dy = screen.y - ctx.vCX.y;
 			const float dist = sqrtf(dx * dx + dy * dy);
 
-			if (dist >= fovRadius)
+			// ОПТИМИЗАЦИЯ: если эта кость дальше на экране, чем уже найденная лучшая,
+			// или она за пределами FOV, даже не тратим ресурсы на проверку её видимости (Vischeck)
+			if (dist >= fClosest)
 				continue;
 
-			if (!bAnyVisible)
-			{
-				vFirstBone = bonePos;
-				bAnyVisible = true;
-			}
+			const TraceVec3 trFrom{ctx.vCamPos.m_x, ctx.vCamPos.m_y, ctx.vCamPos.m_z};
+			const TraceVec3 trTo{bonePos.m_x, bonePos.m_y, bonePos.m_z};
+			if (!Trace_IsVisibleEx(&trFrom, &trTo, localPawnAddr))
+				continue;
 
-			fClosest = (std::min)(dist, fClosest);
-			break; // first visible bone in this slot wins
+			// Нашли новую самую близкую И видимую кость! Перезаписываем лидера.
+			fClosest = dist;
+			vBestBone = bonePos;
+			bAnyVisible = true;
 		}
 	}
 
@@ -131,7 +122,7 @@ static HeroTraceTarget CheckPawnVisibility(
 		return result;
 
 	result.pPawn = pPawn;
-	result.vAimPos = vFirstBone;
+	result.vAimPos = vBestBone;
 
 	if (fClosestOut)
 		*fClosestOut = fClosest;
